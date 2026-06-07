@@ -1,0 +1,247 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.layout-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.top-nav {
+    background: #0f172a;
+    padding: .9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.nav-brand {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #06b6d4;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+    .nav-links a {
+        color: #a1a1aa;
+        text-decoration: none;
+        font-size: .9rem;
+        font-weight: 500;
+        transition: color .2s;
+    }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #06b6d4;
+        }
+
+.page-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2.5rem 1.5rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.07), 0 6px 20px rgba(0,0,0,.07);
+    width: 100%;
+    max-width: 640px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: #0f172a;
+    padding: 1.5rem 2rem;
+    color: #fff;
+    border-bottom: 3px solid #06b6d4;
+}
+
+    .card-header h2 {
+        font-size: 1.3rem;
+        font-weight: 700;
+    }
+
+    .card-header p {
+        font-size: .85rem;
+        opacity: .65;
+        margin-top: .3rem;
+    }
+
+.card-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.input-row {
+    display: flex;
+    gap: .8rem;
+}
+
+.form-control {
+    flex: 1;
+    padding: .6rem .9rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: .95rem;
+    background: #f8fafc;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+    .form-control:focus {
+        border-color: #06b6d4;
+        box-shadow: 0 0 0 3px rgba(6,182,212,.12);
+        background: #fff;
+    }
+
+.btn {
+    display: inline-block;
+    padding: .6rem 1.4rem;
+    border-radius: 8px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: opacity .2s, transform .1s;
+    white-space: nowrap;
+}
+
+    .btn:hover {
+        opacity: .88;
+        transform: translateY(-1px);
+    }
+
+.btn-primary {
+    background: #06b6d4;
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.btn-danger {
+    background: #fff;
+    color: #dc2626;
+    border: 1.5px solid #fecaca;
+    font-size: .82rem;
+    padding: .4rem .9rem;
+}
+
+.error-msg {
+    font-size: .85rem;
+    color: #0e7490;
+    background: #ecfeff;
+    border: 1px solid #a5f3fc;
+    border-radius: 8px;
+    padding: .6rem 1rem;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-count {
+    font-size: .82rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    transition: border-color .2s;
+}
+
+    .task-item:hover {
+        border-color: #06b6d4;
+    }
+
+.task-icon {
+    color: #06b6d4;
+    font-size: .85rem;
+    flex-shrink: 0;
+}
+
+.task-text {
+    font-size: .95rem;
+    color: #1e293b;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 0;
+    color: #94a3b8;
+    font-size: .95rem;
+    border: 1.5px dashed #e2e8f0;
+    border-radius: 10px;
+}
+
+.welcome-text {
+    font-size: .95rem;
+    color: #475569;
+    line-height: 1.7;
+}
+
+.site-footer {
+    background: #0f172a;
+    border-top: 3px solid #06b6d4;
+    color: #71717a;
+    text-align: center;
+    padding: 1rem;
+    font-size: .8rem;
+    margin-top: auto;
+}
+
+#blazor-error-ui {
+    background: #ecfeff;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: .8rem 1.2rem;
+    position: fixed;
+    z-index: 1000;
+    display: none;
+    font-size: .85rem;
+}

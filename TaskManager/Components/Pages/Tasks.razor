@@ -1,0 +1,84 @@
+﻿@page "/tasks"
+@rendermode InteractiveServer
+
+<div class="page-wrapper">
+    <div class="card">
+        <div class="card-header">
+            <h2>Task Manager</h2>
+            <p>Add and manage your daily tasks</p>
+        </div>
+
+        <div class="card-body">
+
+            <div class="input-row">
+                <input type="text"
+                       class="form-control"
+                       value="@newTask"
+                       @oninput="e => newTask = e.Value?.ToString() ?? string.Empty"
+                       placeholder="Enter a new task..."
+                       @onkeydown="HandleKeyDown" />
+                <button class="btn btn-primary" @onclick="AddTask">Add</button>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(errorMessage))
+            {
+                <p class="error-msg">@errorMessage</p>
+            }
+
+            @if (tasks.Count > 0)
+            {
+                <div class="task-header">
+                    <span class="task-count">@tasks.Count task(s)</span>
+                    <button class="btn btn-danger" @onclick="ClearAll">Clear All</button>
+                </div>
+
+                <ul class="task-list">
+                    @foreach (var task in tasks)
+                    {
+                        <li class="task-item">
+                            <span class="task-icon">✦</span>
+                            <span class="task-text">@task</span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="empty-state">
+                    <p>No tasks yet. Add one above to get started.</p>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@code {
+    private string newTask = string.Empty;
+    private string errorMessage = string.Empty;
+    private List<string> tasks = new();
+
+    private void AddTask()
+    {
+        if (string.IsNullOrWhiteSpace(newTask))
+        {
+            errorMessage = "Please enter a task before adding.";
+            return;
+        }
+
+        tasks.Add(newTask.Trim());
+        newTask = string.Empty;
+        errorMessage = string.Empty;
+    }
+
+    private void ClearAll()
+    {
+        tasks.Clear();
+        errorMessage = string.Empty;
+    }
+
+    private void HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter") AddTask();
+    }
+}
